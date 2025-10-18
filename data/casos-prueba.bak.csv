@@ -1,0 +1,10 @@
+0,1,2,3,4,5,6,7,8,9,10,11
+TC-001,Candidatos,/api/v1/candidatos,POST,Base limpia,"{nombre:'Ana', email:'ana@qa.com'}",201 + body con id,,HECHO,Media,Alta,assets/evidencias/tc-001.png
+TC-002,Candidatos,/api/v1/candidatos,GET,Existe al menos 1,-,200 + array,,PENDIENTE,Baja,Media,assets/evidencias/tc-002.png
+TC-003,Candidatos,/api/v1/candidatos/{id},PUT,ID válido,{nombre:'Ana QA'},200/204,,PENDIENTE,Media,Alta,assets/evidencias/tc-003.png
+TC-004,Candidatos,/api/v1/candidatos/{id},DELETE,ID válido,-,204,,PENDIENTE,Alta,Alta,assets/evidencias/tc-004.png
+TC-005,Adjuntos,/api/v1/adjuntos,POST,-,{{sin nombre}},400 + mensaje,,PENDIENTE,Media,Alta,assets/evidencias/tc-005.png
+TC-006,Usuarios (Yohel),/usuarios,POST,Email único,"{nombre:'Pepe', email:'p@p.com'}",201/200,,PENDIENTE,Media,Alta,assets/evidencias/tc-006.png
+TC-007,Usuarios (Yohel),/usuarios,POST,Usuario creado,"{nombre:'Pepe', email:'p@p.com'}",409/400 por duplicado,,PENDIENTE,Alta,Alta,assets/evidencias/tc-007.png
+TC-008,Comentarios (Yohel),/comentarios,GET,-,-,200,,PENDIENTE,Baja,Media,assets/evidencias/tc-008.png
+TC-009,Comentarios DTO (Yohel),/comentarios/dto,GET,-,-,200 + DTO,,PENDIENTE,Baja,Media,assets/evidencias/tc-009.png

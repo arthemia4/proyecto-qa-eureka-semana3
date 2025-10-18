@@ -1,0 +1,145 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA Automatizador · Semana 3</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+  <a class="navbar-brand fw-bold" href="index.html">Semana 3 · QA</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarsExample">
+  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  <li class="nav-item"><a class="nav-link" href="ejecucion-plan.html">Martin</a></li>
+  <li class="nav-item"><a class="nav-link" href="yohel.html">Yohel</a></li>
+  <li class="nav-item"><a class="nav-link" href="plan-pruebas-colegas.html">Resumen pruebas</a></li>
+  <li class="nav-item"><a class="nav-link" href="casos-prueba.html">Pruebas frontend</a></li>
+    <li class="nav-item"><a class="nav-link" href="bibliografia.html">Bibliografía</a></li>
+  </ul>
+    </div>
+  </div>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Casos de prueba — Front-end</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+<main class="container my-5">
+  <h2 class="fw-bold">Plan de Pruebas Front-end</h2>
+
+  <h3>1) Objetivos</h3>
+  <ul>
+    <li>Comprobar que la interfaz funciona correctamente en distintos navegadores y tamaños de pantalla.</li>
+    <li>Verificar accesibilidad, usabilidad y consistencia visual.</li>
+    <li>Detectar errores visuales, de interacción o rendimiento que afecten la experiencia del usuario (UX).</li>
+  </ul>
+
+  <h3>2) Alcance</h3>
+  <p>Incluye vistas de login, formularios, tablas, navegación y componentes visuales de los proyectos de Martín (Gateway) y Yohel (Usuarios/Comentarios). Las pruebas se realizarán sobre los sitios locales levantados con Docker y el front-end asociado.</p>
+
+  <h3>3) Entorno y herramientas</h3>
+  <ul>
+    <li>Navegadores: Chrome, Edge, Firefox.</li>
+    <li>Herramientas: Postman (para ver respuestas API), DevTools, Selenium (automatización), y GitHub Pages para visualización final.</li>
+    <li>Resoluciones: desktop, tablet, móvil.</li>
+  </ul>
+
+  <h3>4) Checklist rápido</h3>
+  <ul>
+    <li>✅ Responsive: elementos alineados y legibles.</li>
+    <li>✅ Botones y formularios ejecutan la acción esperada.</li>
+    <li>✅ Campos inválidos muestran mensajes claros.</li>
+    <li>✅ Navegación accesible mediante teclado.</li>
+    <li>✅ Imágenes cargan correctamente.</li>
+    <li>✅ Tiempos de carga razonables (&lt; 2 s).</li>
+  </ul>
+
+  <h3>5) Casos de prueba manuales</h3>
+  <div class="table-responsive">
+    <table class="table table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th><th>Módulo</th><th>Elemento</th><th>Acción</th><th>Entrada</th><th>Esperado</th><th>Estado</th><th>Evidencia</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>TC-FE01</td><td>Login</td><td>Formulario</td><td>Ingresar credenciales válidas</td><td>Usuario y contraseña correctos</td><td>Redirige al dashboard y muestra nombre de usuario</td><td>✅ PASÓ</td><td>screenshot_dashboard.png</td></tr>
+        <tr><td>TC-FE02</td><td>Login</td><td>Campos vacíos</td><td>Clic en “Ingresar” sin datos</td><td>Ninguna</td><td>Mensaje de error visible, foco en primer campo</td><td>✅ PASÓ</td><td>login_vacio.png</td></tr>
+        <tr><td>TC-FE03</td><td>Formulario</td><td>Crear usuario</td><td>Email inválido</td><td>Email sin “@”</td><td>Error de validación en campo</td><td>✅ PASÓ</td><td>formulario_email.png</td></tr>
+        <tr><td>TC-FE04</td><td>Tabla/Listado</td><td>Ordenar y buscar</td><td>Escribir texto o cambiar orden</td><td>“martín”</td><td>Lista filtrada correctamente</td><td>✅ PASÓ</td><td>tabla_busqueda.png</td></tr>
+        <tr><td>TC-FE05</td><td>Menú responsive</td><td>Menú principal</td><td>Reducir ancho y abrir menú</td><td>390 px</td><td>Menú hamburguesa visible y clicable</td><td>✅ PASÓ</td><td>responsive_menu.png</td></tr>
+        <tr><td>TC-FE06</td><td>Accesibilidad</td><td>Navegación por teclado</td><td>Tab + Enter</td><td>—</td><td>Todos los controles enfocados y accesibles</td><td>✅ PASÓ</td><td>accesibilidad_tab.png</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>6) Cómo registrar evidencias</h3>
+  <p>Cada caso guarda:</p>
+  <ul>
+    <li>Captura (carpeta <code>assets/evidencias/</code>).</li>
+    <li>Breve descripción del comportamiento observado.</li>
+    <li>Pasos y respuesta API si aplica.</li>
+  </ul>
+
+  <h3>7) Criterios de aceptación</h3>
+  <ul>
+    <li>Funcionalidad visible y coherente.</li>
+    <li>Validaciones y mensajes claros.</li> 
+    <li>Códigos HTTP correctos en llamadas API.</li>
+    <li>Rendimiento y accesibilidad aceptables.</li>
+  </ul>
+
+  <h3>8) Pruebas automatizadas con Selenium (complemento)</h3>
+  <p>Para optimizar la validación visual y funcional, se propone agregar pruebas automatizadas con Selenium que cubran los flujos críticos del front-end.</p>
+  <h4>Objetivo</h4>
+  <p>Reducir el tiempo de pruebas repetitivas y asegurar la estabilidad visual después de cada despliegue o cambio.</p>
+  <h4>Alcance de automatización</h4>
+  <ul>
+    <li>Login (correcto e inválido).</li>
+    <li>Validaciones de formularios.</li>
+    <li>Listados (paginación, orden, búsqueda).</li>
+    <li>Menú responsive y navegación.</li>
+    <li>Logout y bloqueo de rutas protegidas.</li>
+  </ul>
+  <h4>Tecnologías</h4>
+  <p>Java 21 + Maven + JUnit + Selenium 4 + WebDriverManager. Usar patrón Page Object Model (POM) y ejecución headless para CI/CD.</p>
+  <h4>Ejecución recomendada</h4>
+  <p>Local: <code>mvn test -DbaseUrl=http://localhost:8080</code><br>GitHub Actions: job con Selenium + Chrome Headless.</p>
+  <h4>Evidencias automáticas</h4>
+  <p>Capturas guardadas en carpeta <code>/evidencias</code> al producirse un fallo.</p>
+  <p>Resultado esperado: las pruebas automatizadas complementan las manuales, garantizando que la interfaz se mantenga funcional, accesible y estable frente a cambios del backend o del diseño.</p>
+</main>
+
+<footer class="py-4 mt-5 border-top bg-white">
+  <div class="container small text-muted">
+      <div class="d-flex justify-content-between align-items-center">
+      <span>Eureka 6 · QA Automatizador · Semana 3</span>
+      <span>Constanza Rojas</span>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

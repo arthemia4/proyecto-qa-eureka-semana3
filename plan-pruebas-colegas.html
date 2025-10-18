@@ -1,0 +1,86 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QA Automatizador · Semana 3</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="bg-light">
+
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+  <a class="navbar-brand fw-bold" href="index.html">Semana 3 · QA</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarsExample">
+  <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+  <li class="nav-item"><a class="nav-link" href="ejecucion-plan.html">Martin</a></li>
+  <li class="nav-item"><a class="nav-link" href="yohel.html">Yohel</a></li>
+  <li class="nav-item"><a class="nav-link" href="plan-pruebas-colegas.html">Resumen pruebas</a></li>
+  <li class="nav-item"><a class="nav-link" href="casos-prueba.html">Pruebas frontend</a></li>
+    <li class="nav-item"><a class="nav-link" href="bibliografia.html">Bibliografía</a></li>
+  </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="container my-5">
+  <h2 class="fw-bold mb-3">Resultados y Conclusiones</h2>
+  <p>Tras la ejecución de las pruebas funcionales y automatizadas sobre los proyectos de Martín (Gateway/Candidatos-Adjuntos) y Yohel (Usuarios/Comentarios), se validó el correcto funcionamiento de la mayoría de los endpoints bajo distintas condiciones de entrada.</p>
+  <p>La integración entre APIs y la ejecución en entorno Docker fue exitosa, permitiendo reproducir todas las pruebas definidas en Postman. Los endpoints principales respondieron con los códigos esperados (200, 201, 204, 404) y mantuvieron consistencia en operaciones CRUD. Sin embargo, se detectaron ciertos puntos de mejora relacionados con validaciones y control de errores.</p>
+
+  <h3>Hallazgos clave</h3>
+  <h4>BUG-001 (Crítico)</h4>
+  <p>El endpoint <code>DELETE /usuarios/{id}</code> permite eliminar usuarios con comentarios asociados, lo que genera un error 500 en lugar de un control manejado.</p>
+  <ul>
+    <li><strong>Comportamiento esperado:</strong> debería impedir la eliminación y devolver 409 (Conflict) o 400 (Bad Request) con un mensaje descriptivo como “No se puede eliminar un usuario con comentarios asociados”.</li>
+    <li><strong>Impacto:</strong> pérdida de integridad referencial entre las entidades Usuario y Comentario.</li>
+    <li><strong>Recomendación:</strong> agregar validación en el servicio de eliminación para impedir el borrado cuando existan relaciones dependientes, sin importar la cantidad de comentarios.</li>
+  </ul>
+
+  <h4>BUG-002 (Medio)</h4>
+  <p>Las respuestas ante errores no contienen mensajes explicativos sobre la causa del fallo (por ejemplo, email duplicado, faltan datos, formato inválido).</p>
+  <ul>
+    <li><strong>Comportamiento observado:</strong> las peticiones que fallan devuelven solo el código HTTP sin contexto adicional.</li>
+    <li><strong>Recomendación:</strong> implementar un manejo uniforme de excepciones que retorne mensajes JSON claros.</li>
+  </ul>
+
+  <h5>Ejemplo sugerido</h5>
+  <pre class="bg-light border p-2">{
+  "timestamp": "2025-10-18T15:20:00",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "El correo electrónico ya existe en la base de datos"
+}</pre>
+
+  <h4>Mejora general</h4>
+  <p>En el endpoint <code>/comentarios/crear?...&amp;usuarioId=</code>, la respuesta devuelve <code>usuario: null</code>.</p>
+  <ul>
+    <li><strong>Recomendación:</strong> retornar un DTO con información básica del usuario (ID y nombre), asegurando consistencia en la estructura de respuesta y mayor claridad al consumir el API.</li>
+  </ul>
+
+  <h3>Conclusión general</h3>
+  <p>El sistema cumple con la mayoría de los requisitos funcionales y responde adecuadamente a las pruebas CRUD. Las validaciones básicas son correctas, pero se recomienda fortalecer el manejo de errores y dependencias entre entidades, además de añadir mensajes descriptivos en todas las respuestas HTTP.</p>
+  <p>Con estas mejoras, el backend alcanzaría un nivel más robusto y confiable, facilitando la integración con el front-end y el aseguramiento continuo de la calidad.</p>
+</main>
+
+<footer class="py-4 mt-5 border-top bg-white">
+  <div class="container small text-muted">
+      <div class="d-flex justify-content-between align-items-center">
+      <span>Eureka 6 · QA Automatizador · Semana 3</span>
+      <span>Constanza Rojas</span>
+    </div>
+  </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
+
